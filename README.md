@@ -17,9 +17,16 @@ Mitra industri: PT Integrasi Bisnis Eksekutif
 Periode 26/10/2026 s.d. 30/10/2026 (tahap Perancangan, milestone M2 review desain), sesuai logbook individu DTEO ITS.
 
 - Kam, 29/10 = Menyiapkan video demo: verifikasi bus CAN (candump, 250 kbps) dan LiDAR /scan di RViz langsung di forklift, tanpa menggerakkan forklift (2 jam, 16.00 s/d 18.00); menyiapkan presentasi ujian progres PjBL minggu 1 sampai 5 (2 jam, 18.00 s/d 20.00)
-- Total = 4 jam
+- Jum, 30/10 = Mengikuti ujian progres PjBL minggu 1 sampai 5 secara daring (0,5 jam, 08.45 s/d 09.15)
+- Total = 4,5 jam
 
 **Target minggu ini:** (1) review desain DED (M2) dan pengajuan Project Charter (M1); (2) pekerjaan lapangan: verifikasi frame CAN dengan candump, driver LiDAR (/scan), kalibrasi fork titik 200 cm dan arah turun, flash ulang firmware dengan watchdog paling lama 1 s; (3) laporan progres minggu 1 sampai 5.
+
+**Capaian:** Sebagian. Target (3) tercapai. Target (2) sebagian: frame CAN dan /scan selesai; kalibrasi fork titik 200 cm dan arah turun tertunda karena fork tidak bisa naik akibat masalah limit switch, dikerjakan 02/11/2026 (minggu 6); flash firmware watchdog belum. Target (1): DED dan Project Charter sudah diajukan, pengesahan menunggu.
+
+**Kendala dan solusi:** Flash ulang firmware STM32F407 dengan watchdog paling lama 1 s belum dikerjakan karena waktu di forklift dipakai untuk perekaman video demo dan diagnosa fork yang tidak bisa naik (limit switch modul fork); watchdog firmware masih 1,5 s. Project Charter (M1) diajukan bersama DED saat ujian progres dan masih menunggu pengesahan. Flash firmware dikerjakan di awal minggu 6 sebelum forklift digerakkan secara otonom.
+
+**Rencana minggu 6:** flash ulang firmware dengan watchdog paling lama 1 s; kalibrasi odometry pada lintasan lurus 5 m; uji step fork untuk mengukur overrun dan deadband pompa (dasar nilai early cut); mapping 2D area uji; tindak lanjut arahan ujian progres.
 
 Materi minggu sebelumnya:
 
