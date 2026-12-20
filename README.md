@@ -1,34 +1,33 @@
-# PjBL Semester 7 — Week 8
+# PjBL Semester 7 — Week 9
 
 **Pengembangan Sistem Navigasi Otonom dan Kendali Ketinggian Fork pada AMR Forklift Menggunakan ROS 2**
 Mitra industri: PT Integrasi Bisnis Eksekutif
 
 ## Daftar Isi
 
-- [Logbook Minggu 8](#logbook-minggu-8)
+- [Logbook Minggu 9](#logbook-minggu-9)
 - [Bukti Kegiatan](#bukti-kegiatan)
 
 ---
 
-## Logbook Minggu 8
+## Logbook Minggu 9
 
-Periode 16/11/2026 s.d. 20/11/2026 (tahap Evaluasi tengah, milestone M3 Evaluasi tengah semester), sesuai logbook individu DTEO ITS.
+Periode 23/11/2026 s.d. 27/11/2026 (tahap Implementasi), sesuai logbook individu DTEO ITS.
 
-- Sel, 17/11 = Penggantian firmware joystick ESP32 ke Bluepad32; semua tombol menjadi toggle (1,5 jam, 16.01 s/d 17.28)
-- Sel, 17/11 = Uji putar 360° 5 kali, skala gyro 1,0068: 4 dari 5 di bawah 2°, putaran 5 3,70° (0,1 jam, 17.40 s/d 17.48)
-- Kam, 19/11 = [PjBL/PA, sementara] Identifikasi gerak: 142 lari perintah tetap, gain belok 0,847 dan putar 0,803 (0,5 jam, 11.49 s/d 12.20)
-- Kam, 19/11 = Uji lurus 2 m 3 kali terhadap meteran (pemeriksaan skala odometry, bukan uji SP-02) (0,2 jam, 14.42 s/d 14.56)
-- Kam, 19/11 = Titik ukur fork bertanda, 5 pengukuran: selisih GUI maks 1,54 cm (0,2 jam, 15.16 s/d 15.26)
-- Kam, 19/11 = 50 perintah fork naik/turun dari PC: 48 berhasil, 2 hunting (0,1 jam, 15.27 s/d 15.33)
-- Total = 2,6 jam
+- Sen, 23/11 = Analisis kiriman balik PC robot: SP-01 memenuhi (rekaman 10/11), status SP-02 sampai SP-09, usulan pembaruan logbook dan DED (6,8 jam)
+- Sen, 23/11 = Draf Riwayat Pekerjaan dan Lingkup PjBL; draf wiring E-stop; panduan dan program uji lapangan (diuji dengan CAN virtual) (6,8 jam)
+- Sen, 23/11 = Riwayat tugas dan telemetry MQTT (16 uji lulus di laptop); Bode, simulasi on-off, dan state feedback fork (6,8 jam)
+- Sen, 23/11 = Draf LHP v1, LAK v1 (Bab I–IV, B.0–B.3), dan poster A3 v1 (6,8 jam)
+- Sel–Jum, 24–27/11 = Simulasi dan latihan navigasi RL di Isaac Lab (Runpod) dan agv_sim; hasil simulasi (8 jam)
+- Total = 14,8 jam
 
-**Target minggu ini:** (1) Uji putar 360° dengan skala gyro 1,0068; (2) titik ukur tinggi fork bertanda dan kendali fork; (3) pemeriksaan wiring E-stop dan SP-08 lewat remote
+**Target minggu ini:** (1) Analisis kiriman PC robot dan status SP; (2) persiapan uji E-stop; (3) telemetry MQTT, analisis kontrol, draf LHP dan LAK
 
-**Capaian:** Sebagian: target (1) dan (2) sebagian; target (3) belum
+**Capaian:** Sebagian: target (1) dan (3) tercapai di laptop; target (2) belum
 
-**Kendala dan solusi:** Putaran 360° ke-5 melebihi 2° dan penyebabnya belum ditelusuri. Dua gerak naik fork hunting 56–64 cm. Robot digerakkan 17/11 dan 19/11 tanpa catatan pemeriksaan E-stop; foto dan video tidak ada. Solusi: uji E-stop sebelum uji bergerak berikutnya; update rate tinggi fork dianalisis sebelum early cut diubah.
+**Kendala dan solusi:** Tidak ada uji robot untuk PjBL minggu ini; E-stop belum diuji. Jam kerja 23–27/11 belum dicatat saat itu. Solusi: jam diisi dari catatan sendiri; uji E-stop menjadi prioritas minggu 10.
 
-**Rencana minggu 9:** Analisis kiriman PC robot dan status SP; uji E-stop; analisis kontrol fork; telemetry MQTT; draf LHP dan LAK
+**Rencana minggu 10:** Uji E-stop; SP-03 dan SP-04 dengan titik ukur bertanda; percobaan SP-06; pembaruan dokumen
 
 Materi minggu sebelumnya:
 
@@ -39,6 +38,7 @@ Materi minggu sebelumnya:
 - [Branch week5](https://github.com/syawxyz/PjBL-Semester7/tree/week5) = Verifikasi bus CAN dan LiDAR /scan di forklift, ujian progres minggu 1 sampai 5
 - [Branch week6](https://github.com/syawxyz/PjBL-Semester7/tree/week6) = Pengadaan, 02/11 s.d. 06/11 (13,6 jam)
 - [Branch week7](https://github.com/syawxyz/PjBL-Semester7/tree/week7) = Pengadaan, 09/11 s.d. 13/11 (5,5 jam)
+- [Branch week8](https://github.com/syawxyz/PjBL-Semester7/tree/week8) = Evaluasi tengah, 16/11 s.d. 20/11, milestone M3 Evaluasi tengah semester (2,6 jam)
 
 ---
 
@@ -46,26 +46,22 @@ Materi minggu sebelumnya:
 
 Gambar bernomor sama dengan logbook.
 
-**Gambar 8.1** (Sel, 17/11) Catatan firmware joystick ESP32 sesudah penggantian
+**Gambar 9.1** (Sen, 23/11) Ringkasan status SP hasil analisis kiriman balik
 
-![Catatan firmware joystick ESP32 sesudah penggantian](images/mg08-1.jpg)
+![Ringkasan status SP hasil analisis kiriman balik](images/mg09-1.jpg)
 
-**Gambar 8.2** (Sel, 17/11) Error heading odometry terhadap LiDAR, putar 360° 5 kali
+**Gambar 9.2** (Sen, 23/11) Draf wiring E-stop 23-11-2026
 
-![Error heading odometry terhadap LiDAR, putar 360° 5 kali](images/mg08-2.jpg)
+![Draf wiring E-stop 23-11-2026](images/mg09-2.jpg)
 
-**Gambar 8.3** (Kam, 19/11) Rasio sudut odometry terhadap perintah saat maju sambil belok
+**Gambar 9.3** (Sen, 23/11) Halaman monitoring MQTT saat uji di laptop (atas) dan diagram Bode plant fork (bawah)
 
-![Rasio sudut odometry terhadap perintah saat maju sambil belok](images/mg08-3.jpg)
+![Halaman monitoring MQTT saat uji di laptop (atas) dan diagram Bode plant fork (bawah)](images/mg09-3.jpg)
 
-**Gambar 8.4** (Kam, 19/11) Selisih jarak /odom terhadap meteran, lurus 2 m 3 kali
+**Gambar 9.4** (Sen, 23/11) LHP v1, LAK v1, dan Poster v1
 
-![Selisih jarak /odom terhadap meteran, lurus 2 m 3 kali](images/mg08-4.jpg)
+![LHP v1, LAK v1, dan Poster v1](images/mg09-4.jpg)
 
-**Gambar 8.5** (Kam, 19/11) Selisih tinggi fork GUI terhadap meteran di titik ukur bertanda
+**Gambar 9.5** (Sel–Jum, 24–27/11) Lintasan policy RL di simulasi Gazebo 26-11-2026 (bukan uji robot)
 
-![Selisih tinggi fork GUI terhadap meteran di titik ukur bertanda](images/mg08-5.jpg)
-
-**Gambar 8.6** (Kam, 19/11) Tinggi akhir fork pada 50 perintah dari PC
-
-![Tinggi akhir fork pada 50 perintah dari PC](images/mg08-6.jpg)
+![Lintasan policy RL di simulasi Gazebo 26-11-2026 (bukan uji robot)](images/mg09-5.jpg)
