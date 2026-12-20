@@ -1,35 +1,34 @@
-# PjBL Semester 7 — Week 6
+# PjBL Semester 7 — Week 7
 
 **Pengembangan Sistem Navigasi Otonom dan Kendali Ketinggian Fork pada AMR Forklift Menggunakan ROS 2**
 Mitra industri: PT Integrasi Bisnis Eksekutif
 
 ## Daftar Isi
 
-- [Logbook Minggu 6](#logbook-minggu-6)
+- [Logbook Minggu 7](#logbook-minggu-7)
 - [Bukti Kegiatan](#bukti-kegiatan)
 
 ---
 
-## Logbook Minggu 6
+## Logbook Minggu 7
 
-Periode 02/11/2026 s.d. 06/11/2026 (tahap Pengadaan), sesuai logbook individu DTEO ITS.
+Periode 09/11/2026 s.d. 13/11/2026 (tahap Pengadaan), sesuai logbook individu DTEO ITS.
 
-- Sen, 02/11 = Kalibrasi ulang tinggi fork: 12 titik ukur meteran dari posisi terendah sampai sekitar 200 cm, arah naik dan turun. Regresi dua arah menghasilkan tinggi = 0,9573 × encoder + 18,64 cm, selisih maksimal terhadap meteran 0,76 cm, histeresis mekanik 0,4 cm. Pada 12 target yang sama, error akhir kendali maksimal 4,0 cm terhadap meteran (0,6 jam, 16.42 s/d 17.19)
-- Sen, 02/11 = Uji step fork tanpa muatan, 24 step dalam 2 putaran, forklift diam di tempat. Hasil step besar: kecepatan 10,9 cm/s naik dan 10,7 cm/s turun, overrun 3,5 cm naik dan 0,7 cm turun, delay perintah ke pompa aktif sekitar 0,1 s. Error akhir terhadap bacaan encoder maksimal 2,81 cm (0,5 jam, 17.19 s/d 17.51)
-- Rab, 04/11 = Analisis rekaman uji gerak sebelumnya (kecepatan nyata sekitar 0,76 × perintah) dan pengukuran geometri forklift untuk model (tinggi LiDAR 0,20 m dari lantai, as roda). Pemeriksaan LiDAR dengan kardus uji di depan forklift: jarak terbaca 2,04 m dan 3,83 m, sesuai meteran (2,04 m dan 3,84 m dari pusat LiDAR); pada 1 m terbaca 8 cm lebih pendek, kemungkinan karena posisi kardus, belum diulang. LiDAR ternyata menunduk sekitar 3° sehingga lantai terbaca sebagai halangan di sekitar 4 m; LiDAR dipasang ulang lebih mendongak. Sektor pakai LiDAR −78° s.d. +95° (bagian lain tertutup badan forklift) (6,6 jam, 11.12 s/d 17.46)
-- Kam, 05/11 = Pemetaan 2D ulang area uji dengan slam_toolbox mode mapping; forklift dijalankan pelan dengan joystick (625 s, lintasan 48,36 m). Peta disimpan sebagai peta_2026-11-05 dan dibandingkan dengan peta lama: 96% dinding peta lama berada dalam 0,20 m dari dinding peta baru (0,8 jam, 18.20 s/d 19.05)
-- Jum, 06/11 = Uji odometry (SP-02) dengan joystick di titik referensi P1–P3: lurus 5 m 6 kali (3 maju, 3 mundur), error jarak terhadap meteran 0,60–1,51% (kriteria < 2%). Putar di tempat 360° 6 kali: odometry kurang 7,5–21,1° karena yaw rate di firmware STM32F407 dihitung dari 0,95 × gyro + 0,05 × roda. Firmware diperbaiki (yaw rate dari gyro saja) dan di-flash ulang; 3 putaran ulang masih kurang 2,4–3,7° (kriteria < 2°) (0,7 jam, 15.06 s/d 15.47)
-- Jum, 06/11 = Uji gerak fork setelah flash firmware, 5 target dari GUI (30, 80, 130 cm naik; 80, 30 cm turun); tinggi diukur dengan meteran di atas bilah dekat ujung. Error akhir naik maksimal 2,0 cm, turun 5,0 cm dan 5,5 cm. Tampilan GUI rata-rata 2,7 cm di atas meteran (0,3 jam, 15.52 s/d 16.11)
-- Jum, 06/11 = Analisis peta 05/11 (kesikuan dinding, konsistensi scan, letak rak), dokumentasi ruang uji, dan pengukuran rak palet dengan meteran (balok bawah 18,5–30 cm, tepi bawah balok atas 160 cm); rintangan lama di tengah area dipastikan sudah tidak ada. Pemetaan 2D ulang dengan firmware baru, koreksi arah pasang LiDAR (yaw −2,2°), dan skala odometry 1,016: 878 s, lintasan 81 m, 2 loop closure; disimpan sebagai peta_2026-11-06 (4,1 jam, 11.48 s/d 15.06; 16.12 s/d 16.58)
-- Total = 13,6 jam
+- Sen, 09/11 = Sinkronisasi dokumen dengan data PC robot: hasil uji minggu 6 dimasukkan ke logbook, DED (status T-01 sampai T-04), dan lembar uji; menyusun paket permintaan data ke PC robot dan mengolah kiriman baliknya: jejak waktu kerja (tanggal kalibrasi fork di logbook dikoreksi ke 02/11), pencocokan 42 nilai DED dengan konfigurasi robot (5 berbeda, 12 parameter baru), status git dan firmware, analisis skala gyro (koreksi 1,0068 baru diuji dengan simulasi), dan rekaman candump untuk T-03 (periode semua frame sesuai peta ID, tidak ada frame telemetry yang hilang); menyusun daftar pekerjaan minggu 7 (1,2 jam, 13.55 s/d 15.08)
+- Sel, 10/11 = Persiapan uji E-stop: alat rekam dan analisis, membaca SLD; uji batal karena bus CAN robot mati (0,3 jam, 10.17 s/d 10.34)
+- Sel, 10/11 = Rekaman 60 menit robot diam (SP-01, T-03): LiDAR 14,89 Hz, odometry dan IMU 30 Hz, kehilangan data maks 0,74% (1,0 jam, 12.13 s/d 13.13)
+- Jum, 13/11 = Audit dokumen PjBL (Project Charter, DED, logbook) terhadap template, hasil uji, dan jejak git PC robot; temuan disusun sebagai daftar perbaikan berurutan prioritas (0,1 jam, 09.58 s/d 10.05)
+- Jum, 13/11 = Menyusun desain kontroler tinggi fork di DED bagian 03 dari data uji step 02/11: model state-space dua state (konstanta waktu luncuran 0,32 s naik dan 0,065 s turun), uji controllability dan observability, syarat tanpa koreksi balik (menjelaskan 15 dari 24 step yang dikoreksi), early cut berbasis kecepatan, dan error budget SP-04 (sekitar 4,0 cm); rancangan tampilan GUI operator (Gambar 9 DED); README GitHub minggu 5 disamakan dengan logbook (0,4 jam, 10.05 s/d 10.30)
+- Jum, 13/11 = [PjBL/PA, sementara] Perbaikan planner: inflation 1,70 m, footprint terukur, jaga_tapak; hitungan offline (2,5 jam, 09.48 s/d 12.49 dikurangi 0,5 jam baris 13/11 lain)
+- Total = 5,5 jam
 
-**Target minggu ini:** (1) Spesifikasi auto-stop direvisi menjadi dua lapis berdasarkan analisis jarak henti (watchdog bridge ≤ 1 s, watchdog firmware ≤ 1,5 s), menunggu persetujuan dosen; menggantikan rencana flash ulang firmware dengan watchdog paling lama 1 s; (2) pekerjaan lapangan: kalibrasi odometry pada lintasan lurus 5 m, uji step fork untuk mengukur overrun dan deadband pompa (dasar nilai early cut), mapping 2D area uji; (3) tindak lanjut arahan ujian progres
+**Target minggu ini:** (1) Mengajukan revisi auto-stop dua lapis, pengesahan Project Charter (M1), dan review DED (M2) ke dosen; (2) pekerjaan lapangan: memeriksa wiring E-stop dan menguji fungsi manual fork dengan 50 perintah naik/turun (SP-08), mengulang uji putar 360° sebanyak 5 kali (SP-02), menetapkan titik ukur tinggi fork, memasang titik referensi P4 dan P5, mengukur ruang uji, lalu menguji localization (SP-06); (3) menyusun desain kendali fork dari model plant hasil uji step
 
-**Capaian:** Sebagian: target (2) tercapai (kalibrasi fork 12 titik, uji step fork, pemetaan 2D, dan odometry lurus 5 m dengan error maksimal 1,51%; uji putar 360° belum memenuhi < 2°); target (1) belum, revisi auto-stop target (3) belum, arahan ujian progres belum dicatat
+**Capaian:** Sebagian: target (3) tercapai (desain kontroler tinggi fork di DED bagian 03); target (1) dan (2) belum
 
-**Kendala dan solusi:** Uji step: tinggi fork hanya di-update sekitar 0,6 s sekali, dan pada 15 dari 24 step pompa menyala lebih dari sekali karena fork melewati target. Tinggi meteran tidak dicatat, sehingga error akhir belum menjadi bukti SP-04. Solusi: uji SP-04 dengan 10 target acak dan catat meteran di tiap target. Pemetaan: pada peta 05/11 rak hanya terbaca sebagian karena sinar LiDAR (20 cm dari lantai) hampir setinggi tepi bawah balok rak (18,5 cm); pada peta 06/11 rak sudah tertutup penuh. Ukuran ruang (panjang sekitar 8,6 m, lebar 5,3–6,8 m) baru dibaca dari peta. Solusi: ukur ruang dengan meteran minimal 10 m dan pasang titik referensi P4 dan P5 sebelum uji localization (SP-06). Odometry: setelah perbaikan firmware, error putar 360° masih 2,4–3,7° (kriteria < 2°) dan baru 3 ulangan; skala odometry 1,016 dipasang setelah uji lurus sehingga belum diuji ulang. Solusi: periksa skala gyro, lalu ulangi uji putar 5 kali dan uji lurus dengan skala baru. Fork: tampilan GUI 2,7 cm di atas meteran dan error turun mencapai 5,5 cm, sedangkan titik ukur meteran pada kalibrasi tidak tercatat. Solusi: tetapkan dan catat titik ukur, ukur ulang beberapa titik sebelum uji SP-04.
+**Kendala dan solusi:** Pekerjaan lapangan minggu 7 belum dikerjakan; pada 10/11 robot hanya direkam 60 menit tanpa digerakkan dan uji E-stop batal karena bus CAN mati: wiring E-stop, SP-08 (50 perintah naik/turun), uji putar 360° dengan skala gyro 1,0068, titik ukur tinggi fork, titik referensi P4 dan P5, ukur ruang, dan uji localization (SP-06). Revisi auto-stop, pengesahan Project Charter (M1), dan review DED (M2) juga belum diajukan ke dosen. Solusi: dijadwalkan di awal minggu 8, dimulai dari pemeriksaan wiring E-stop sebelum forklift digerakkan. Desain kontroler menunjukkan sebaran error fork sekitar 3 cm terutama berasal dari update rate tinggi fork sekitar 0,6 s, dan early cut usulan (6,5/5,0 encoder) tidak bisa dipasang dengan deadband sekarang (3,0 encoder) karena akan menimbulkan chatter relay. Solusi: early cut berbasis kecepatan, diterapkan setelah keputusan perbaikan update rate tinggi fork; setting firmware sekarang tidak diubah.
 
-**Rencana minggu 7:** Mengajukan revisi auto-stop dua lapis, pengesahan Project Charter (M1), dan review DED (M2) ke dosen; memeriksa wiring E-stop dan menguji fungsi manual fork dengan 50 perintah naik/turun (SP-08); memeriksa skala gyro lalu mengulang uji putar 360° sebanyak 5 kali (SP-02); menetapkan titik ukur tinggi fork dan mengukur ulang selisih tampilan GUI terhadap meteran; memasang titik referensi P4 dan P5, mengukur ruang uji dengan meteran, memakai peta_2026-11-06 sebagai peta navigasi, lalu menguji localization (SP-06); menyusun desain kendali fork dari model plant hasil uji step
+**Rencana minggu 8:** Mengajukan revisi auto-stop dua lapis, pengesahan Project Charter (M1), dan review DED (M2) ke dosen serta mencatat arahan bimbingan; memeriksa wiring E-stop; menguji fungsi manual fork dengan 50 perintah naik/turun (SP-08) sekaligus mengukur arus pompa untuk power budget; mengulang uji putar 360° sebanyak 5 kali (SP-02); menetapkan titik ukur tinggi fork dan mengukur ulang selisih tampilan GUI terhadap meteran; memasang titik referensi P4 dan P5, mengukur ruang uji, lalu menguji localization (SP-06); memutuskan perbaikan update rate tinggi fork sebelum uji SP-04
 
 Materi minggu sebelumnya:
 
@@ -38,6 +37,7 @@ Materi minggu sebelumnya:
 - [Branch week3](https://github.com/syawxyz/PjBL-Semester7/tree/week3) = CAN lanjutan dan data CAN forklift, FAST-LIO dan DLIO, Hybrid A*, desain kontrol forklift, draf DED bagian 01 sampai 03
 - [Branch week4](https://github.com/syawxyz/PjBL-Semester7/tree/week4) = Driver LiDAR dan data /scan, DED bagian 04 sampai 10, flowchart, rencana pengujian, temuan desain
 - [Branch week5](https://github.com/syawxyz/PjBL-Semester7/tree/week5) = Verifikasi bus CAN dan LiDAR /scan di forklift, ujian progres minggu 1 sampai 5
+- [Branch week6](https://github.com/syawxyz/PjBL-Semester7/tree/week6) = Pengadaan, 02/11 s.d. 06/11 (13,6 jam)
 
 ---
 
@@ -45,30 +45,26 @@ Materi minggu sebelumnya:
 
 Gambar bernomor sama dengan logbook.
 
-**Gambar 6.1** (Sen, 02/11) Pengukuran tinggi fork dengan meteran di titik 200 cm arah turun (198,4 cm)
+**Gambar 7.1** (Sen, 09/11) Status uji T-01 di DED v1
 
-![Pengukuran tinggi fork dengan meteran di titik 200 cm arah turun (198,4 cm)](images/mg06-1.jpg)
+![Status uji T-01 di DED v1](images/mg07-1.jpg)
 
-**Gambar 6.2** (Sen, 02/11) Tinggi fork, target, dan status pompa selama uji step
+**Gambar 7.2** (Sel, 10/11) SLD A-BOT, bagian driver motor dan relay
 
-![Tinggi fork, target, dan status pompa selama uji step](images/mg06-2.jpg)
+![SLD A-BOT, bagian driver motor dan relay](images/mg07-2.jpg)
 
-**Gambar 6.3** (Rab, 04/11) Kardus uji di depan LiDAR (sekitar 3,8 m), dilihat dari posisi LiDAR
+**Gambar 7.3** (Sel, 10/11) Rate dan kehilangan data selama 60 menit
 
-![Kardus uji di depan LiDAR (sekitar 3,8 m), dilihat dari posisi LiDAR](images/mg06-3.jpg)
+![Rate dan kehilangan data selama 60 menit](images/mg07-3.jpg)
 
-**Gambar 6.4** (Kam, 05/11) Peta 2D area uji dan lintasan pemetaan (garis merah)
+**Gambar 7.4** (Jum, 13/11) daftar temuan audit 13-11-2026
 
-![Peta 2D area uji dan lintasan pemetaan (garis merah)](images/mg06-4.jpg)
+![daftar temuan audit 13-11-2026](images/mg07-4.jpg)
 
-**Gambar 6.5** (Jum, 06/11) Error odometry lurus 5 m dan putar 360° sebelum dan sesudah perbaikan firmware
+**Gambar 7.5** (Jum, 13/11) Diagram blok dan model plant fork di DED v1
 
-![Error odometry lurus 5 m dan putar 360° sebelum dan sesudah perbaikan firmware](images/mg06-5.jpg)
+![Diagram blok dan model plant fork di DED v1](images/mg07-5.jpg)
 
-**Gambar 6.6** (Jum, 06/11) Selisih tinggi fork terhadap target (meteran dan GUI)
+**Gambar 7.6** (Jum, 13/11) Hasil hitungan offline planner: 30 contoh jalur bersih (kiri) dan 2 jalur yang menyentuh sel peta (kanan)
 
-![Selisih tinggi fork terhadap target (meteran dan GUI)](images/mg06-6.jpg)
-
-**Gambar 6.7** (Jum, 06/11) Peta 2D area uji 06-11-2026 dan lintasan pemetaan (garis merah)
-
-![Peta 2D area uji 06-11-2026 dan lintasan pemetaan (garis merah)](images/mg06-7.jpg)
+![Hasil hitungan offline planner: 30 contoh jalur bersih (kiri) dan 2 jalur yang menyentuh sel peta (kanan)](images/mg07-6.jpg)
